@@ -15,28 +15,29 @@
 <body>
 <header id="top">
   <a class="logo" href="#home" aria-label="أكواخ الغزال"><svg><use href="#deer"/></svg><span data-en="Al Ghazal">أكواخ الغزال</span></a>
-  <nav id="nav"><a href="#day" data-en="Your day">يومك معنا</a><a href="#cabins" data-en="Cabins">الأكواخ</a><a href="#place" data-en="The place">المكان</a><a href="#how" data-en="How it works">طريقة الحجز</a><a href="#contact" data-en="Contact">تواصل معنا</a></nav>
-  <div class="act"><button class="ic tx" id="lang" aria-label="English">EN</button><a class="ic" href="#orders" data-i="user" data-l="حجوزاتي|My bookings"></a><a class="ic" href="#cart" data-i="bag" data-l="السلة|Cart"><em id="count" hidden></em></a><a class="btn sm" id="topBook" href="#book" data-en="Book now">احجز الآن</a><button class="ic" id="menu" aria-expanded="false" data-l="القائمة|Menu"><i class="mn"></i></button></div>
+  <nav id="nav"><a class="mo" href="#orders" data-en="My bookings">حجوزاتي</a><a href="#day" data-en="Your day">يومك معنا</a><a href="#cabins" data-en="Cabins">الأكواخ</a><a href="#place" data-en="The place">المكان</a><a href="#how" data-en="How it works">طريقة الحجز</a><a href="#contact" data-en="Contact">تواصل معنا</a></nav>
+  <div class="act"><button class="ic tx" id="lang" aria-label="English">EN</button><a class="ic lb" href="#orders" data-l="حجوزاتي|My bookings"><svg class="i"><use href="#i-booked"/></svg><span data-en="My bookings">حجوزاتي</span><em class="n" id="mine" hidden></em></a><a class="ic" href="#cart" data-i="bag" data-l="السلة|Cart"><em class="n" id="count" hidden></em></a><a class="btn sm" id="topBook" href="#book" data-en="Book now">احجز الآن</a><button class="ic" id="menu" aria-expanded="false" data-l="القائمة|Menu"><i class="mn"></i></button></div>
 </header>
 
 <main id="home">
   <section class="hero" id="hero"><div class="stage">
-    <video id="rain" muted loop playsinline preload="auto" aria-hidden="true"></video><div class="veil"></div><div class="frame"></div>
+    <div class="lens" id="lens"><video id="rain" muted loop playsinline preload="auto" aria-hidden="true"></video></div><canvas id="near" aria-hidden="true"></canvas><div class="veil"></div>
     <div class="say" id="say"><h1><span><b data-en="A warm light">ضوءٌ دافئ</b></span><span class="dim"><b data-en="in the heart">في قلب</b></span><span><b data-en="of the forest">الغابة</b></span></h1></div>
-    <div class="base" id="base"><p data-en="Private wooden cabins in the hills of Jordan. Leave the noise behind, listen to the rain, and choose the hour your day begins.">أكواخ خشبية خاصة بين تلال الأردن. اترك الضجيج خلفك، واستمع إلى المطر، واختر الساعة التي يبدأ فيها يومك.</p>
+    <div class="base" id="base"><p class="sm" data-en="Private wooden cabins in the hills of Jordan.">أكواخ خشبية خاصة بين تلال الأردن.</p><p class="lg" data-en="Private wooden cabins in the hills of Jordan. Leave the noise behind, listen to the rain, and choose the hour your day begins.">أكواخ خشبية خاصة بين تلال الأردن. اترك الضجيج خلفك، واستمع إلى المطر، واختر الساعة التي يبدأ فيها يومك.</p>
       <div class="fact"><b><svg class="i am"><use href="#i-moon"/></svg><span>3</span></b><span data-en="stays, day or night">فترات، نهاراً أو ليلاً</span></div>
       <button class="snd" id="snd" aria-pressed="false"><svg class="i"><use href="#i-sound"/></svg><span data-en="Rain sound">صوت المطر</span></button></div>
     <form class="glass quick" id="quick"></form>
     <a class="btn wide" href="#book" data-en="Book now">احجز الآن</a>
+    <a class="cue" id="cue" href="#story"><span data-en="Scroll to step inside">مرّر لتدخل الكوخ</span><i></i></a>
   </div></section>
 
-  <section class="story" id="story"><div class="stage"><div class="win" id="win"><div class="cam" id="cam"><img src="img/inside.jpg" alt="" data-alt="داخل الكوخ أمام الغابة الممطرة|Inside a cabin facing the rainy forest"><canvas id="drops" width="768" height="432" aria-hidden="true"></canvas><i class="gl" style="left:91px;top:452px;--r:330px"></i><i class="gl" style="left:910px;top:702px;--r:240px"></i></div><div class="veil lo"></div><div class="veil hi"></div><div class="frame"></div>
+  <section class="story" id="story"><div class="stage"><div class="win" id="win"><div class="cam" id="cam"><img src="img/inside.jpg" alt="" data-alt="داخل الكوخ أمام الغابة الممطرة|Inside a cabin facing the rainy forest"><canvas id="drops" width="768" height="432" aria-hidden="true"></canvas><i class="gl" style="left:91px;top:452px;--r:330px"></i><i class="gl" style="left:910px;top:702px;--r:240px"></i></div><div class="veil lo"></div><div class="veil hi"></div>
     <div class="ch c1"><h2><span><b data-en="Rain on the glass,">المطر خلف الزجاج</b></span><span class="dim"><b data-en="warmth all around">والدفء من حولك</b></span></h2><p data-en="Tall windows face the trees and the mist, so the forest stays with you even indoors.">نوافذ عالية تفتح على الأشجار والضباب، فتبقى الغابة معك حتى وأنت في الداخل.</p></div>
     <div class="ch c2"><h2><span><b data-en="A quiet corner">ركن هادئ</b></span><span class="dim"><b data-en="for you and yours">لك ولمن تحب</b></span></h2><p data-en="Every cabin has its own door and its own terrace. The only company is the company you bring.">لكل كوخ بابه وجلسته الخاصة، فلا يشاركك المكان إلا من اخترت.</p></div>
     <div class="ch c3"><h2><span><b data-en="Time here">وقتك هنا</b></span><span class="dim"><b data-en="moves slowly">يمضي على مهل</b></span></h2><p data-en="Come for the morning, the evening or the full day. All you have to do is arrive.">تعال صباحاً أو مساءً، أو ابقَ اليوم كاملاً. كل ما عليك أن تصل.</p></div></div></div></section>
 
   <section class="day" id="day"><div class="stage">
-    <img class="s" src="img/morning.jpg" alt=""><img class="s" src="img/deluxe.jpg" alt=""><img class="s" src="img/royal.jpg" alt=""><div class="veil"></div><div class="frame"></div>
+    <img class="s" src="img/morning.jpg" alt=""><img class="s" src="img/deluxe.jpg" alt=""><img class="s" src="img/royal.jpg" alt=""><div class="veil"></div>
     <svg class="arc" viewBox="0 0 1000 300" aria-hidden="true"><path d="M40 290A520 420 0 0 1 960 290"/><circle id="halo" r="34"/><circle id="sun" r="9"/></svg>
     <div class="hour"><strong id="clock">11:00</strong><div id="dayText"></div></div><div class="ticks" id="ticks"></div></div></section>
 
@@ -57,12 +58,13 @@
     <details><summary data-en="How do I pay?">كيف يتم الدفع؟</summary><p data-en="Pay the full amount online by card, from your wallet, or a mix of both. Nothing is left to pay on arrival.">تدفع المبلغ كاملاً عبر الموقع بالبطاقة أو من رصيد محفظتك أو بالاثنين معاً، ولا يبقى أي مبلغ عند الوصول.</p></details>
     <details><summary data-en="Can I book more than one cabin?">هل يمكنني حجز أكثر من كوخ؟</summary><p data-en="Yes. Add as many stays as you like to one order. You can cancel one later and keep the others.">نعم، أضف ما تشاء من المواعيد إلى طلب واحد، ويمكنك لاحقاً إلغاء أحدها وإبقاء الباقي.</p></details></div></section>
 
-  <section class="end" id="contact"><img src="img/tall.jpg" alt=""><div class="veil"></div><div class="frame"></div><div class="in" data-r><h2><span data-en="The light">الضوء</span> <span class="dim" data-en="is already on">مضاء بانتظارك</span></h2><div class="row"><a class="btn" href="#book" data-en="Book your stay">احجز إقامتك</a><a class="btn line" href="https://www.instagram.com/akwakh_al_ghazal/" target="_blank" rel="noopener"><svg class="i"><use href="#i-insta"/></svg><span dir="ltr">akwakh_al_ghazal</span></a></div></div></section>
+  <section class="end" id="contact"><img src="img/tall.jpg" alt=""><div class="veil"></div><div class="in" data-r><h2><span data-en="The light">الضوء</span> <span class="dim" data-en="is already on">مضاء بانتظارك</span></h2><div class="row"><a class="btn" href="#book" data-en="Book your stay">احجز إقامتك</a><a class="btn line" href="https://www.instagram.com/akwakh_al_ghazal/" target="_blank" rel="noopener"><svg class="i"><use href="#i-insta"/></svg><span dir="ltr">akwakh_al_ghazal</span></a></div></div></section>
 </main>
 
 <main id="app" hidden></main>
 <footer><div class="fl"><a class="logo" href="#home"><svg><use href="#deer"/></svg><span data-en="Al Ghazal">أكواخ الغزال</span></a><div><a href="#cabins" data-en="Cabins">الأكواخ</a><a href="#book" data-en="Book">الحجز</a><a href="#orders" data-en="My bookings">حجوزاتي</a><a href="#wallet" data-en="Wallet">المحفظة</a><a href="#policy" data-en="Cancellation policy">سياسة الإلغاء</a></div></div>
 <small data-en="Demo version. Prices, dates and payment are samples. Most scenes are generated for this preview and will be replaced with real photos of the cabins.">نسخة تجريبية للعرض. الأسعار والمواعيد والدفع غير حقيقية. معظم المشاهد مولّدة لهذا العرض وستُستبدل بصور الأكواخ الحقيقية.</small></footer>
+<dialog id="tv" aria-labelledby="tvh"></dialog>
 <div id="toast" role="status"></div>
 <script src="core.js"></script>
 <script src="landing.js"></script>
