@@ -31,10 +31,10 @@
     <a class="cue" id="cue" href="#story"><span data-en="Scroll to step inside">مرّر لتدخل الكوخ</span><i></i></a>
   </div></section>
 
-  <section class="story" id="story"><div class="stage"><div class="win" id="win"><div class="cam" id="cam"><img src="img/inside.jpg" alt="" data-alt="داخل الكوخ أمام الغابة الممطرة|Inside a cabin facing the rainy forest"><canvas id="drops" width="768" height="432" aria-hidden="true"></canvas><i class="gl" style="left:91px;top:452px;--r:330px"></i><i class="gl" style="left:910px;top:702px;--r:240px"></i></div><div class="veil lo"></div><div class="veil hi"></div>
-    <div class="ch c1"><h2><span><b data-en="Rain on the glass,">المطر خلف الزجاج</b></span><span class="dim"><b data-en="warmth all around">والدفء من حولك</b></span></h2><p data-en="Tall windows face the trees and the mist, so the forest stays with you even indoors.">نوافذ عالية تفتح على الأشجار والضباب، فتبقى الغابة معك حتى وأنت في الداخل.</p></div>
-    <div class="ch c2"><h2><span><b data-en="A quiet corner">ركن هادئ</b></span><span class="dim"><b data-en="for you and yours">لك ولمن تحب</b></span></h2><p data-en="Every cabin has its own door and its own terrace. The only company is the company you bring.">لكل كوخ بابه وجلسته الخاصة، فلا يشاركك المكان إلا من اخترت.</p></div>
-    <div class="ch c3"><h2><span><b data-en="Time here">وقتك هنا</b></span><span class="dim"><b data-en="moves slowly">يمضي على مهل</b></span></h2><p data-en="Come for the morning, the evening or the full day. All you have to do is arrive.">تعال صباحاً أو مساءً، أو ابقَ اليوم كاملاً. كل ما عليك أن تصل.</p></div></div></div></section>
+  <section class="story" id="story"><div class="stage"><div class="win" id="win"><canvas id="cam" role="img" data-l="جولة داخل الكوخ: الصالة ثم الجاكوزي ثم غرفة النوم في العلّية|A walk inside the cabin: the living room, the jacuzzi, then the bedroom loft"></canvas><div class="veil lo"></div><div class="veil hi"></div>
+    <div class="ch c1"><h2><span><b data-en="Warm inside,">ادخل إلى الدفء</b></span><span class="dim"><b data-en="rain outside">واترك المطر خلفك</b></span></h2><p data-en="Warm pine, a lit stove and a generous sofa, under a ceiling two storeys high.">خشب دافئ ومدفأة مشتعلة وجلسة واسعة، تحت سقف يرتفع طابقين.</p></div>
+    <div class="ch c2"><h2><span><b data-en="Warm water">ماء دافئ</b></span><span class="dim"><b data-en="a pool close by">ومسبح خلف الزجاج</b></span></h2><p data-en="In the Royal cabin: a jacuzzi by the living room and a covered pool a few steps away, whatever the weather.">في كوخ رويال: جاكوزي داخل الصالة، ومسبح مغطى على بعد خطوات، مهما كان الطقس.</p></div>
+    <div class="ch c3"><h2><span><b data-en="Up in the loft">وفي العلّية</b></span><span class="dim"><b data-en="a quiet night">ليلٌ هادئ</b></span></h2><p data-en="A bed beneath the timber roof and low light. Come for the evening, or stay the full day.">سرير تحت السقف الخشبي وضوء خافت. تعال مساءً، أو ابقَ اليوم كاملاً.</p></div></div></div></section>
 
   <section class="day" id="day"><div class="stage">
     <img class="s" src="img/morning.jpg" alt=""><img class="s" src="img/deluxe.jpg" alt=""><img class="s" src="img/royal.jpg" alt=""><div class="veil"></div>
@@ -43,9 +43,8 @@
 
   <section class="sec" id="cabins"><div class="hd" data-r><h2 data-en="Choose your cabin">اختر كوخك</h2><p data-en="Two characters, the same quiet.">طابعان مختلفان، والهدوء واحد.</p></div><div class="cabs" id="cabs"></div></section>
 
-  <section class="sec place" id="place"><svg id="topo" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-    <div class="hd" data-r><h2 data-en="Walk through the place">تجوّل في المكان</h2><p data-en="Pick a corner to see it up close.">اختر زاوية لتراها عن قرب.</p></div>
-    <div class="spots" id="spots"></div><div class="glass spot" id="spot" aria-live="polite"></div></section>
+  <section class="sec place" id="place"><div class="hd" data-r><h2 data-en="Walk through the place">تجوّل في المكان</h2><p data-en="From mist in the valley to candles by the water. Tap a scene to open it.">من ضباب الوادي إلى الشموع قرب الماء. اضغط على أي مشهد ليتسع أمامك.</p></div>
+    <div class="pan" id="pan"></div></section>
 
   <section class="sec" id="how"><div class="hd" data-r><h2 data-en="Three steps to the forest">ثلاث خطوات إلى الغابة</h2></div>
     <ol class="steps"><li class="glass" data-r><svg class="i"><use href="#i-cal"/></svg><h3 data-en="Pick your date">اختر موعدك</h3><p data-en="The calendar shows real availability with the final price for your day.">يعرض التقويم المتاح فعلاً، مع السعر النهائي ليومك.</p></li>
@@ -63,7 +62,7 @@
 
 <main id="app" hidden></main>
 <footer><div class="fl"><a class="logo" href="#home"><svg><use href="#deer"/></svg><span data-en="Al Ghazal">أكواخ الغزال</span></a><div><a href="#cabins" data-en="Cabins">الأكواخ</a><a href="#book" data-en="Book">الحجز</a><a href="#orders" data-en="My bookings">حجوزاتي</a><a href="#wallet" data-en="Wallet">المحفظة</a><a href="#policy" data-en="Cancellation policy">سياسة الإلغاء</a></div></div>
-<small data-en="Demo version. Prices, dates and payment are samples. Most scenes are generated for this preview and will be replaced with real photos of the cabins.">نسخة تجريبية للعرض. الأسعار والمواعيد والدفع غير حقيقية. معظم المشاهد مولّدة لهذا العرض وستُستبدل بصور الأكواخ الحقيقية.</small></footer>
+<small data-en="Demo version. Prices, dates and payment are samples. The scenes are generated for this preview and will be replaced with real photos of the cabins.">نسخة تجريبية للعرض. الأسعار والمواعيد والدفع غير حقيقية. المشاهد مولّدة لهذا العرض وستُستبدل بصور الأكواخ الحقيقية.</small></footer>
 <dialog id="tv" aria-labelledby="tvh"></dialog>
 <div id="toast" role="status"></div>
 <script src="core.js"></script>
