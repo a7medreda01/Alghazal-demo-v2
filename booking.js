@@ -101,7 +101,7 @@ const V={
   const w=S.useW?Math.min(S.wallet,o.total):0;
   return `<h1>${_('إتمام الدفع','Payment')}</h1><div class="two"><div class="st"><div class="tm"><div><b>${_('مواعيدك محفوظة','Your dates are held')}</b>${_('أتمّ الدفع قبل انتهاء الوقت.','Pay before the time runs out.')}</div><b id="clk"></b></div>${o.fail?`<p class="nt r">${_('لم تكتمل عملية الدفع، ولم يُخصم أي مبلغ. مواعيدك ما زالت محفوظة.','The payment did not go through and nothing was charged. Your dates are still held.')}</p>`:''}
   ${o.items.map(i=>item(i,`<b>${jod(i.price)}</b>`)).join('')}
-  <button class="card sw" role="switch" aria-checked="${S.useW}" data-a="w" ${S.wallet?'':'disabled'}><span class="nm">${icon('wallet')}<span>${_('استخدام رصيد المحفظة','Use wallet balance')}<small>${_('المتاح','Available')} ${jod(S.wallet)}</small></span></span><i></i></button>
+  <button class="card sw" role="switch" aria-checked="${S.useW&&S.wallet>0}" data-a="w" ${S.wallet?'':'disabled'}><span class="nm">${icon('wallet')}<span>${_('استخدام رصيد المحفظة','Use wallet balance')}<small>${_('المتاح','Available')} ${jod(S.wallet)}</small></span></span><i></i></button>
   <div class="sim"><b>${_('بوابة دفع تجريبية','Sample payment page')}</b><p>${_('لا تُدخل أي بيانات بطاقة. اختر النتيجة التي تريد مشاهدتها.','No card details needed. Choose the outcome you want to see.')}</p><div class="row">${btn('ok',o.total-w?`${_('ادفع','Pay')} ${jod(r2(o.total-w))}`:_('أكّد من المحفظة','Confirm with wallet'))}${btn('fail',_('جرّب فشل الدفع','Try a failed payment'),'bad')}${btn('exp',_('جرّب انتهاء الوقت','Let the time run out'),'line')}</div></div></div>
   <aside><div class="card"><h2>${_('الطلب','Order')} <bdi>${o.id}</bdi></h2>${kv(_('إجمالي الطلب','Order total'),jod(o.total))}${w?kv(_('خصم من المحفظة','Paid from wallet'),jod(w)):''}${kv(_('المطلوب الآن','Due now'),jod(r2(o.total-w)),'t')}</div>${lk('drop',_('إلغاء الطلب والعودة إلى السلة','Cancel and return to cart'))}</aside></div>`},
  expired(){return `<div class="mid big"><h1>${_('انتهى وقت الدفع','Time ran out')}</h1><p>${_('عادت المواعيد متاحة للجميع، ولم يُخصم أي مبلغ. أبقينا اختياراتك في السلة لتكمل متى شئت.','Your dates are open to everyone again and nothing was charged. Your choices are still in the cart whenever you are ready.')}</p><p style="margin-top:24px"><a class="btn" href="#cart">${_('العودة إلى السلة','Back to cart')}</a></p></div>`},
@@ -132,7 +132,7 @@ const draw=anim=>{
 const go=h=>{$('toast').classList.remove('on');if(route()===h)nav();else location.hash=h};
 const nav=()=>{const h=route(),was=view;view=V[h]?h:'';dd=false;if(tv.open)tv.close();
  home.hidden=!!view;app.hidden=!view;landingFrame();
- if(view){rainOff();$('top').classList.add('on');scrollTo({top:0,behavior:'instant'});draw(true)}
+ if(view){$('top').classList.add('on');scrollTo({top:0,behavior:'instant'});draw(true)}
  else{draw();if(was)requestAnimationFrame(()=>{const e=h&&$(h);if(e&&h!=='home')e.scrollIntoView({behavior:'instant'});else scrollTo({top:0,behavior:'instant'});landingFrame()})}};
 const release=()=>{S.cart=[...S.pay.items,...S.cart];S.pay=null};
 const clock=()=>{if(!S.pay)return;const s=Math.ceil((S.pay.exp-Date.now())/1e3);if(s<=0){release();save();if(view==='pay')go('expired');else{draw();toast(_('انتهى وقت حفظ المواعيد','The hold on your dates has ended'))}return}

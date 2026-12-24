@@ -16,7 +16,7 @@
 <header id="top">
   <a class="logo" href="#home" aria-label="أكواخ الغزال"><svg><use href="#deer"/></svg><span data-en="Al Ghazal">أكواخ الغزال</span></a>
   <nav id="nav"><a class="mo" href="#orders" data-en="My bookings">حجوزاتي</a><a href="#day" data-en="Your day">يومك معنا</a><a href="#cabins" data-en="Cabins">الأكواخ</a><a href="#place" data-en="The place">المكان</a><a href="#how" data-en="How it works">طريقة الحجز</a><a href="#contact" data-en="Contact">تواصل معنا</a></nav>
-  <div class="act"><button class="ic tx" id="lang" aria-label="English">EN</button><a class="ic lb" href="#orders" data-l="حجوزاتي|My bookings"><svg class="i"><use href="#i-booked"/></svg><span data-en="My bookings">حجوزاتي</span><em class="n" id="mine" hidden></em></a><a class="ic" href="#cart" data-i="bag" data-l="السلة|Cart"><em class="n" id="count" hidden></em></a><a class="btn sm" id="topBook" href="#book" data-en="Book now">احجز الآن</a><button class="ic" id="menu" aria-expanded="false" data-l="القائمة|Menu"><i class="mn"></i></button></div>
+  <div class="act"><button class="ic" id="snd" aria-pressed="false" data-i="sound" data-l="المطر والموسيقى|Rain and music"></button><button class="ic tx" id="lang" aria-label="English">EN</button><a class="ic lb" href="#orders" data-l="حجوزاتي|My bookings"><svg class="i"><use href="#i-booked"/></svg><span data-en="My bookings">حجوزاتي</span><em class="n" id="mine" hidden></em></a><a class="ic" href="#cart" data-i="bag" data-l="السلة|Cart"><em class="n" id="count" hidden></em></a><a class="btn sm" id="topBook" href="#book" data-en="Book now">احجز الآن</a><button class="ic" id="menu" aria-expanded="false" data-l="القائمة|Menu"><i class="mn"></i></button></div>
 </header>
 
 <main id="home">
@@ -24,8 +24,7 @@
     <div class="lens" id="lens"><video id="rain" muted loop playsinline preload="auto" aria-hidden="true"></video></div><canvas id="near" aria-hidden="true"></canvas><div class="veil"></div>
     <div class="say" id="say"><h1><span><b data-en="A warm light">ضوءٌ دافئ</b></span><span class="dim"><b data-en="in the heart">في قلب</b></span><span><b data-en="of the forest">الغابة</b></span></h1></div>
     <div class="base" id="base"><p class="sm" data-en="Private wooden cabins in the hills of Jordan.">أكواخ خشبية خاصة بين تلال الأردن.</p><p class="lg" data-en="Private wooden cabins in the hills of Jordan. Leave the noise behind, listen to the rain, and choose the hour your day begins.">أكواخ خشبية خاصة بين تلال الأردن. اترك الضجيج خلفك، واستمع إلى المطر، واختر الساعة التي يبدأ فيها يومك.</p>
-      <div class="fact"><b><svg class="i am"><use href="#i-moon"/></svg><span>3</span></b><span data-en="stays, day or night">فترات، نهاراً أو ليلاً</span></div>
-      <button class="snd" id="snd" aria-pressed="false"><svg class="i"><use href="#i-sound"/></svg><span data-en="Rain sound">صوت المطر</span></button></div>
+      <div class="fact"><b><svg class="i am"><use href="#i-moon"/></svg><span>3</span></b><span data-en="stays, day or night">فترات، نهاراً أو ليلاً</span></div></div>
     <form class="glass quick" id="quick"></form>
     <a class="btn wide" href="#book" data-en="Book now">احجز الآن</a>
     <a class="cue" id="cue" href="#story"><span data-en="Scroll to step inside">مرّر لتدخل الكوخ</span><i></i></a>
@@ -43,8 +42,8 @@
 
   <section class="sec" id="cabins"><div class="hd" data-r><h2 data-en="Choose your cabin">اختر كوخك</h2><p data-en="Two characters, the same quiet.">طابعان مختلفان، والهدوء واحد.</p></div><div class="cabs" id="cabs"></div></section>
 
-  <section class="sec place" id="place"><div class="hd" data-r><h2 data-en="Walk through the place">تجوّل في المكان</h2><p data-en="From mist in the valley to candles by the water. Tap a scene to open it.">من ضباب الوادي إلى الشموع قرب الماء. اضغط على أي مشهد ليتسع أمامك.</p></div>
-    <div class="pan" id="pan"></div></section>
+  <section class="sec place" id="place"><div class="hd" data-r><h2 data-en="Walk through the place">تجوّل في المكان</h2><p data-en="From mist in the valley to candles by the water. Keep scrolling and each scene opens in turn.">من ضباب الوادي إلى الشموع قرب الماء. تابع التمرير لتنفتح المشاهد أمامك واحداً بعد آخر.</p></div>
+    <div class="run" id="run"><div class="pan" id="pan"></div></div></section>
 
   <section class="sec" id="how"><div class="hd" data-r><h2 data-en="Three steps to the forest">ثلاث خطوات إلى الغابة</h2></div>
     <ol class="steps"><li class="glass" data-r><svg class="i"><use href="#i-cal"/></svg><h3 data-en="Pick your date">اختر موعدك</h3><p data-en="The calendar shows real availability with the final price for your day.">يعرض التقويم المتاح فعلاً، مع السعر النهائي ليومك.</p></li>
@@ -66,6 +65,7 @@
 <dialog id="tv" aria-labelledby="tvh"></dialog>
 <div id="toast" role="status"></div>
 <script src="core.js"></script>
+<script src="sound.js"></script>
 <script src="landing.js"></script>
 <script src="booking.js"></script>
 </body>

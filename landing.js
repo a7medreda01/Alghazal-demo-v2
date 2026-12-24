@@ -10,13 +10,6 @@ const play=()=>{if(seen&&!away&&!$('#home').hidden)v.play().catch(()=>{});else v
 tall.addEventListener('change',src);src();new IntersectionObserver(e=>{seen=e[0].isIntersecting;play()}).observe($('#hero'));
 document.addEventListener('visibilitychange',()=>document.hidden?v.pause():play());
 
-// صوت المطر يُولَّد في المتصفح عند الطلب فقط
-let au;$('#snd').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
- try{if(!au){const c=new AudioContext(),n=c.sampleRate*6,f=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=f.getChannelData(ch);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;l=.97*l+.03*w;d[i]=l*2.2+w*.09+(Math.random()>.9994?Math.random()*.35:0)}for(let i=0;i<4000;i++)d[i]=d[i]*i/4000+d[n-4000+i]*(1-i/4000)}
- const s=c.createBufferSource(),p=c.createBiquadFilter(),g=c.createGain();s.buffer=f;s.loop=true;s.loopEnd=6-4000/c.sampleRate;p.type='lowpass';p.frequency.value=5200;g.gain.value=0;s.connect(p).connect(g).connect(c.destination);s.start();au={c,g}}
- au.c.resume();au.g.gain.setTargetAtTime(on?.32:0,au.c.currentTime,.5)}catch(x){b.setAttribute('aria-pressed',false)}};
-window.rainOff=()=>{if(au){au.g.gain.setTargetAtTime(0,au.c.currentTime,.3);$('#snd').setAttribute('aria-pressed',false)}};
-
 // جولة داخل الكوخ: لقطة واحدة متصلة. الصالة هي المشهد الأساسي، والجاكوزي والعلّية موضوعان داخلها في مكانهما،
 // فالكاميرا تقترب من الأول ثم ترتفع إلى الثانية دون قطع. spa وloft مكان المشهد داخل الصالة، وglass وpane منطقة المطر على الزجاج، وhub مركز كشف المشهد
 const ROOM={tall:{s:'t',w:864,h:1536,spa:[0,693,311,553],loft:[203,150,458,814],glass:[0,150,246,925],pane:[155,240,864,860],hub:[.45,.72,.5,.52],f:[.5,.5,.5,.5,.5,.42]},wide:{s:'w',w:1536,h:864,spa:[0,372,662,372],loft:[434,101,691,389],glass:[0,95,440,640],pane:[400,60,1450,520],hub:[.42,.8,.5,.56],f:[.5,.5,.5,.5,.5,.5]}};
@@ -88,7 +81,7 @@ const arc=$('.arc path'),len=arc.getTotalLength(),win=$('#win'),say=$('#say'),ba
 const prog=e=>{const r=e.getBoundingClientRect();return clamp(-r.top/(r.height-e.firstElementChild.offsetHeight))};
 
 const frame=()=>{
- if($('#home').hidden)return;
+ if($('#home').hidden)return;place();
  $('#top').classList.toggle('on',scrollY>innerHeight*.45);
  const R=still?0:hero.offsetHeight-hero.firstElementChild.offsetHeight,sr=story.getBoundingClientRect(),e=still?1:clamp(-sr.top/R),p=still?0:e;
  say.style.opacity=1-clamp(p*3.2);say.style.transform=`translateY(${-p*160}px)`;for(const x of [base,quick,wide,cue]){x.style.opacity=p?1-clamp(p*4-.1):'';x.style.visibility=p>.28?'hidden':''}
@@ -116,12 +109,17 @@ window.landingFrame=()=>{play();ask()};
 const SP=[{i:'valley',n:['الأكواخ والوادي','Cabins and valley'],t:['أكواخ بسقوف داكنة على حافة الغابة، والضباب يعبر الوادي أمامها.','Dark-roofed cabins at the edge of the woods, with mist crossing the valley below.']},{i:'sunset',n:['طريق الوصول','The way in'],t:['أشجار سرو وحجر مبلل، وغروب يستقبلك قبل أن تصل إلى بابك.','Cypress trees, wet stone, and a sunset that greets you before your door does.']},{i:'garden',n:['ممر الحديقة','Garden path'],t:['خطوات حجرية بين العشب وأعمدة الإضاءة، تقودك إلى كوخك ليلاً.','Stepping stones through lawn and lamp posts, leading you home at night.']},{i:'table',n:['طاولة لشخصين','A table for two'],t:['شموع وورد إلى جانب الماء، تضيفها من الخدمات عند الحجز.','Candles and roses beside the water, added from the extras when you book.']}],pan=$('#pan');let sp=0,tour=0;
 const spots=()=>{pan.innerHTML=SP.map((s,i)=>`<button class="pn" data-s="${i}" aria-pressed="${i===sp}"><i><img src="img/${s.i}.jpg" alt="" loading="lazy"></i><span class="nm" aria-hidden="true">${pk(s.n)}</span><span class="cp"><b>${pk(s.n)}</b><span>${pk(s.t)}</span></span></button>`).join('')};
 const openScene=i=>{sp=i;[...pan.children].forEach((x,j)=>x.setAttribute('aria-pressed',j===i))};
-pan.onclick=e=>{const b=e.target.closest('[data-s]');if(b){clearInterval(tour);tour=-1;openScene(+b.dataset.s)}};
-// جولة تلقائية واحدة عند الوصول إلى القسم، وتتوقف عند أول لمسة
-if(!still)new IntersectionObserver(e=>{if(tour===-1)return;clearInterval(tour);if(e[0].isIntersecting)tour=setInterval(()=>{openScene((sp+1)%SP.length);if(!sp){clearInterval(tour);tour=-1}},4200)},{threshold:.55}).observe(pan);
+// المشاهد تنفتح مع التمرير: القسم يثبت على الشاشة، وكل جزء من التمرير يوسّع المشهد التالي ويضم السابق
+const run=$('#run');let pt=0,pv=0,ot=0,ov=0,pl=0,pr=0;
+const spread=()=>{const big=innerWidth>860?3:2.7,o=smooth(ov);[...pan.children].forEach((x,i)=>x.style.flexGrow=1+big*o*(1-smooth(clamp((Math.abs(pv-i)-.2)/.6))));const n=ov<.45?-1:Math.round(pv);if(n!==sp)openScene(n)};
+const glide=T=>{const k=1-Math.exp(-Math.min(60,T-pr)/110);pr=T;pv+=(pt-pv)*k;ov+=(ot-ov)*k;const end=Math.abs(pt-pv)+Math.abs(ot-ov)<.002;if(end){pv=pt;ov=ot}spread();pl=end?0:requestAnimationFrame(glide)};
+const pin=()=>{const r=run.getBoundingClientRect(),vh=innerHeight,h=pan.offsetHeight,top=(vh-h)/2;return{r,top,len:r.height-h,vh}};
+const place=()=>{if(still)return;const {r,top,len,vh}=pin();if(r.top>vh*1.3||r.bottom<-vh*.3)return;ot=clamp((vh*.8-r.top)/(vh*.8-top-vh*.06));pt=3*clamp((top-r.top)/len);if(!pl&&Math.abs(pt-pv)+Math.abs(ot-ov)>.001){pr=performance.now()-16;pl=requestAnimationFrame(glide)}};
+if(!still){run.classList.add('sc');sp=-1}
+pan.onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=+b.dataset.s;if(still)return openScene(i);const {r,top,len}=pin();scrollTo({top:scrollY+r.top-top+len*i/3,behavior:'smooth'})};
 
 const C=[{i:'deluxe',n:['ديلوكس','Deluxe'],p:100,g:6,t:['كوخ من طابقين بسقف قرميدي وتراس مغطى على الحديقة، للعائلة والأصدقاء.','A two-storey cabin with a tiled roof and a covered terrace on the garden, for family and friends.'],a:[['flame','ركن شواء','Barbecue'],['wood','تراس مغطى','Covered terrace']]},{i:'royal',n:['رويال','Royal'],p:100,g:8,t:['خصوصية كاملة ومسبح خاص وضوء خافت، للمناسبات واللحظات التي تستحق.','Full privacy, a private pool and low light, for occasions worth marking.'],a:[['drop','مسبح خاص','Private pool'],['gift','مناسب للاحتفال','Made for occasions']]}];
 const cabs=()=>{$('#cabs').innerHTML=C.map((c,i)=>`<article class="cab"><div class="ph"><img src="img/${c.i}.jpg" alt="${pk(c.n)}"></div><div class="bd"><h3>${pk(c.n)}</h3><p>${pk(c.t)}</p><div class="am-l"><span>${icon('users')}${_(`حتى ${c.g} ضيوف`,`Up to ${c.g} guests`)}</span>${c.a.map(a=>`<span>${icon(a[0])}${_(a[1],a[2])}</span>`).join('')}</div><div class="ft"><b>${_(`${c.p} د.أ`,`${c.p} JOD`)} <small>${_('ابتداءً من','starting price')}</small></b><a class="btn" href="#book" data-pre="${i}">${_('احجز','Reserve')} ${pk(c.n)}</a></div></div></article>`).join('')};
-langHooks.push(()=>{cur=-1;spots();cabs();frame()});
+langHooks.push(()=>{cur=-1;spots();if(!still)spread();cabs();frame()});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('[data-r]').forEach(e=>io.observe(e));
 }
