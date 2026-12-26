@@ -15,8 +15,8 @@
 <body>
 <header id="top">
   <a class="logo" href="#home" aria-label="أكواخ الغزال"><svg><use href="#deer"/></svg><span data-en="Al Ghazal">أكواخ الغزال</span></a>
-  <nav id="nav"><a class="mo" href="#orders" data-en="My bookings">حجوزاتي</a><a href="#day" data-en="Your day">يومك معنا</a><a href="#cabins" data-en="Cabins">الأكواخ</a><a href="#place" data-en="The place">المكان</a><a href="#how" data-en="How it works">طريقة الحجز</a><a href="#contact" data-en="Contact">تواصل معنا</a></nav>
-  <div class="act"><button class="ic" id="snd" aria-pressed="false" data-i="sound" data-l="المطر والموسيقى|Rain and music"></button><button class="ic tx" id="lang" aria-label="English">EN</button><a class="ic lb" href="#orders" data-l="حجوزاتي|My bookings"><svg class="i"><use href="#i-booked"/></svg><span data-en="My bookings">حجوزاتي</span><em class="n" id="mine" hidden></em></a><a class="ic" href="#cart" data-i="bag" data-l="السلة|Cart"><em class="n" id="count" hidden></em></a><a class="btn sm" id="topBook" href="#book" data-en="Book now">احجز الآن</a><button class="ic" id="menu" aria-expanded="false" data-l="القائمة|Menu"><i class="mn"></i></button></div>
+  <nav id="nav"><a class="mo" href="#orders" data-en="My account">حسابي</a><a href="#day" data-en="Your day">يومك معنا</a><a href="#cabins" data-en="Cabins">الأكواخ</a><a href="#place" data-en="The place">المكان</a><a href="#how" data-en="How it works">طريقة الحجز</a><a href="#contact" data-en="Contact">تواصل معنا</a></nav>
+  <div class="act"><button class="ic" id="snd" aria-pressed="false" data-i="sound" data-l="المطر والموسيقى|Rain and music"></button><button class="ic tx" id="lang" aria-label="English">EN</button><a class="ic lb" href="#orders" data-l="حسابي|My account"><svg class="i"><use href="#i-user"/></svg><span data-en="My account">حسابي</span><em class="n" id="mine" hidden></em></a><a class="ic" href="#cart" data-i="bag" data-l="السلة|Cart"><em class="n" id="count" hidden></em></a><a class="btn sm" id="topBook" href="#book" data-en="Book now">احجز الآن</a><button class="ic" id="menu" aria-expanded="false" data-l="القائمة|Menu"><i class="mn"></i></button></div>
 </header>
 
 <main id="home">
@@ -60,8 +60,9 @@
 </main>
 
 <main id="app" hidden></main>
-<footer><div class="fl"><a class="logo" href="#home"><svg><use href="#deer"/></svg><span data-en="Al Ghazal">أكواخ الغزال</span></a><div><a href="#cabins" data-en="Cabins">الأكواخ</a><a href="#book" data-en="Book">الحجز</a><a href="#orders" data-en="My bookings">حجوزاتي</a><a href="#wallet" data-en="Wallet">المحفظة</a><a href="#policy" data-en="Changes and cancellation">التعديل والإلغاء</a></div></div>
+<footer><div class="fl"><a class="logo" href="#home"><svg><use href="#deer"/></svg><span data-en="Al Ghazal">أكواخ الغزال</span></a><div><a href="#cabins" data-en="Cabins">الأكواخ</a><a href="#book" data-en="Book">الحجز</a><a href="#orders" data-en="My account">حسابي</a><a href="#policy" data-en="Changes and cancellation">التعديل والإلغاء</a></div></div>
 <small data-en="Demo version. Prices, dates and payment are samples. The scenes are generated for this preview and will be replaced with real photos of the cabins.">نسخة تجريبية للعرض. الأسعار والمواعيد والدفع غير حقيقية. المشاهد مولّدة لهذا العرض وستُستبدل بصور الأكواخ الحقيقية.</small></footer>
+<div id="fade" aria-hidden="true"></div>
 <dialog id="tv" aria-labelledby="tvh"></dialog>
 <div id="toast" role="status"></div>
 <script src="core.js"></script>
