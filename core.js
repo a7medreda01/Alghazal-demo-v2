@@ -27,7 +27,7 @@ const galTo=(t,i)=>{const n=t.children.length,g=t.parentNode;t.i=i=Math.min(n-1,
 // باقي الصور تُحمّل عند اقتراب المعرض من الشاشة، فلا يظهر فراغ أثناء السحب
 const galIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){galIo.unobserve(e.target);e.target.querySelectorAll('img[loading]').forEach(i=>i.loading='eager');skel(e.target)}}),{rootMargin:'500px'});
 const galReady=r=>{r.querySelectorAll('.gal').forEach(g=>galIo.observe(g))};
-const skel=r=>r.querySelectorAll('img').forEach(i=>{if(i.complete)return;const h=i.parentNode,k=h.matches('.gs,.cover,.xc>span,.me,.tvi')?h:i;k.classList.add('lo');i.classList.add('wt');const f=()=>{k.classList.remove('lo');i.classList.remove('wt');if(i.naturalWidth)i.classList.add('sh')};i.addEventListener('load',f,{once:true});i.addEventListener('error',f,{once:true})});
+const skel=r=>r.querySelectorAll('img').forEach(i=>{if(i.complete)return;const h=i.parentNode,k=h.matches('.gs,.cover,.xc>span,.me,.tvi')?h:i;k.classList.add('ph-lo');i.classList.add('wt');const f=()=>{k.classList.remove('ph-lo');i.classList.remove('wt');if(i.naturalWidth)i.classList.add('sh')};i.addEventListener('load',f,{once:true});i.addEventListener('error',f,{once:true})});
 document.addEventListener('click',e=>{const b=e.target.closest?.('.ga');if(b){const t=b.parentNode.firstChild;galTo(t,(t.i||0)+ +b.dataset.g)}});
 // zone: ما يقلب الصور عند السحب عليه. sheet: {el, top, grip, close} نافذة تُغلق بالسحب إلى الأسفل
 const swipe=(root,{zone,sheet}={})=>{let m=null,late=0;

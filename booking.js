@@ -167,24 +167,24 @@ const draw=anim=>{
  const top=$('ddl')?.scrollTop;const was=!!$('ddl');app.innerHTML=`<div class="${anim===true?'new':''}">${V[view]()}</div>`;skel(app);if(was&&$('ddl'))$('ddl').style.animation='none';if(top)$('ddl')?.scrollTo(0,top);
  if(!anim&&a)[...app.querySelectorAll('[data-a]')].find(b=>b.dataset.a===a&&b.dataset.v===v)?.focus({preventScroll:true});
  clock();save()};
-// الانتقال بين الصفحات: تخفت الصفحة الحالية، ثم تظهر الجديدة من أولها. زر الرجوع يعيد الزائر إلى مكانه
-const rt=document.documentElement,bar=$('bar'),pos={};let by=false,last=null,turn=0;
+// الانتقال بين الصفحات: تذوب الصفحة في منظر الغابة ويظهر الغزال وحده، ثم تظهر الجديدة من أولها. زر الرجوع يعيد الزائر إلى مكانه
+const rt=document.documentElement,pos={};let by=false,last=null,turn=0;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;if(a.hash!==location.hash)by=true;else if(view){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}},true);
 const go=h=>{$('toast').classList.remove('on');by=true;if(route()===h)nav();else location.hash=h};
 const nav=()=>{const h=route(),to=V[h]?h:'',was=view,back=!by&&last!==null,start=last===null;by=false;if(!start)pos[last]=scrollY;last=h;
  if(S.edit&&h!=='edit')endEdit();
  if(HUB.includes(to)&&!S.user){S.pw=S.otp=false;S.sign=true}
  if(!start&&!to&&!was){if(tv.open)hide();if(back)scrollTo({top:pos[h]??0,behavior:'smooth'});return}
- const id=++turn,tab=HUB.includes(to)&&HUB.includes(was)&&S.user&&app.querySelector('.hubc'),y=back?pos[h]||0:0,kind=!to||!was?'out':'turn';
+ const id=++turn,tab=HUB.includes(to)&&HUB.includes(was)&&S.user&&app.querySelector('.hubc'),y=back?pos[h]||0:0;
  // أقسام «حسابي»: يتبدل المحتوى وحده في اللحظة نفسها، ويدخل من جهة القسم المختار
- if(tab){rt.classList.remove('out','turn');const d=HUB.indexOf(to)-HUB.indexOf(was);view=to;tab.innerHTML=TAB[to]();tab.style.setProperty('--d',(d>0?1:-1)*(LN?1:-1));tab.classList.remove('sl');void tab.offsetWidth;tab.classList.add('sl');skel(tab);
+ if(tab){rt.classList.remove('out');const d=HUB.indexOf(to)-HUB.indexOf(was);view=to;tab.innerHTML=TAB[to]();tab.style.setProperty('--d',(d>0?1:-1)*(LN?1:-1));tab.classList.remove('sl');void tab.offsetWidth;tab.classList.add('sl');skel(tab);
   const n=app.querySelector('.tabs');n.style.setProperty('--i',HUB.indexOf(to));n.querySelectorAll('a').forEach(a=>a.hash==='#'+to?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));save();return}
  const place=()=>{const e=!to&&!back&&h&&h!=='home'&&$(h);if(e)e.scrollIntoView({behavior:'instant'});else scrollTo({top:y,behavior:'instant'})};
  const swap=()=>{if(id!==turn)return;view=to;dd=false;if(tv.open&&!tv.classList.contains('bye'))tv.close();rt.classList.remove('lock');home.hidden=!!to;app.hidden=!to;landingFrame();if(to)$('top').classList.add('on');
-  draw(true);if(start){if(to)place();return}place();
-  setTimeout(()=>{if(id!==turn)return;place();landingFrame();rt.classList.remove('out','turn');bar.className='end'},kind==='out'?40:0)};
+  draw(1);if(start){if(to)place();return}place();
+  setTimeout(()=>{if(id!==turn)return;place();landingFrame();rt.classList.remove('out')},110)};
  if(start||calm.matches)return swap();
- rt.classList.remove('out','turn');bar.className='';void bar.offsetWidth;bar.className='on';rt.classList.add(kind);setTimeout(swap,kind==='out'?130:70)};
+ rt.classList.add('out');setTimeout(swap,210)};
 // صور صفحات الحجز والحساب تُجهّز بعد فتح الموقع، فتظهر الصفحة كاملة من أول ضغطة
 if(!navigator.connection?.saveData)addEventListener('load',()=>setTimeout(()=>['hero','valley','deluxe','royal'].forEach(n=>{new Image().src=pic(n)}),1500));
 history.scrollRestoration='manual';addEventListener('pagehide',()=>history.scrollRestoration='auto');
