@@ -89,7 +89,7 @@ tv.addEventListener('click',e=>{const x=e.target.closest('[data-tv]');if(!x){if(
 const HUB=['orders','wallet','account'],who=()=>['ضيف تجريبي','Sample guest'].includes(S.user)?_('ضيف تجريبي','Sample guest'):S.user;
 const hubv=k=>{if(!S.user)return V.login();const n=S.orders.flatMap(o=>o.items).filter(i=>i.st!=='x'&&start(i)>Date.now()).length;
  return `<div class="hub"><div class="me"><img src="img/valley.jpg" alt=""><span class="av" aria-hidden="true">${esc([...who()][0])}</span><div class="mi"><h1>${esc(who())}</h1><bdi dir="ltr">+962 7 5550 0123</bdi></div><button class="mx" data-a="out" data-v="" aria-label="${_('تسجيل الخروج','Sign out')}">${icon('out','fl-x')}<span class="wd">${_('تسجيل الخروج','Sign out')}</span><span class="nr">${_('خروج','Sign out')}</span></button></div>
- <nav class="tabs" aria-label="${_('أقسام الحساب','Account sections')}">${[['orders','booked',_('حجوزاتي','Bookings'),n?_(n===1?'حجز قادم':n===2?'حجزان قادمان':n+(n<11?' حجوزات قادمة':' حجزاً قادماً'),n+' upcoming'):_('لا يوجد قادم','None upcoming')],['wallet','wallet',_('المحفظة','Wallet'),jod(S.wallet)],['account','user',_('بياناتي','Details'),_('الاسم واللغة','Name, language')]].map(t=>`<a href="#${t[0]}" ${t[0]===k?'aria-current="page"':''}>${icon(t[1])}<b>${t[2]}</b><small>${t[3]}</small></a>`).join('')}</nav>
+ <nav class="tabs" style="--i:${HUB.indexOf(k)}" aria-label="${_('أقسام الحساب','Account sections')}">${[['orders','booked',_('حجوزاتي','Bookings'),n?_(n===1?'حجز قادم':n===2?'حجزان قادمان':n+(n<11?' حجوزات قادمة':' حجزاً قادماً'),n+' upcoming'):_('لا يوجد قادم','None upcoming')],['wallet','wallet',_('المحفظة','Wallet'),jod(S.wallet)],['account','user',_('بياناتي','Details'),_('الاسم واللغة','Name, language')]].map(t=>`<a href="#${t[0]}" ${t[0]===k?'aria-current="page"':''}>${icon(t[1])}<b>${t[2]}</b><small>${t[3]}</small></a>`).join('')}</nav>
  <div class="hubc st">${TAB[k]()}</div></div>`};
 const TAB={
  orders(){return S.orders.length?S.orders.map(o=>`<div class="st"><div class="ln oh"><h2>${_('الطلب','Order')} <bdi>${o.id}</bdi></h2><small>${o.items.length>1?_(`${o.items.length===2?'حجزان':o.items.length+' حجوزات'} في الطلب`,`${o.items.length} stays in this order`):''}</small></div>${o.items.map((i,k)=>`<button class="card it op" data-a="open" data-v="${o.id},${k}"><img src="${pic(TYPES[i.t].img)}" alt=""><div><b>${ttl(i)}</b><small>${nice(i.d)}</small><small>${arr(i.p)}${_('، ',', ')}${gst(i.g)}</small>${st(i)}</div><div class="side"><b>${jod(i.price)}</b><span>${_('التفاصيل','Details')}${icon('next','fl-x')}</span></div></button>`).join('')}</div>`).join('')
@@ -164,24 +164,29 @@ const draw=anim=>{
  const c=$('count');c.hidden=!S.cart.length;c.textContent=S.cart.length;const m=$('mine'),n=S.orders.flatMap(o=>o.items).filter(i=>i.st!=='x'&&start(i)>Date.now()).length;m.hidden=!n||!S.user;m.textContent=n;
  if(!view){quick();return}
  const f=document.activeElement?.dataset||{},a=f.a,v=f.v;
- const top=$('ddl')?.scrollTop;const was=!!$('ddl');app.innerHTML=`<div class="${anim===true?'new':''}">${V[view]()}</div>`;if(anim==='tab')app.querySelector('.hubc')?.classList.add('new');if(was&&$('ddl'))$('ddl').style.animation='none';if(top)$('ddl')?.scrollTo(0,top);
+ const top=$('ddl')?.scrollTop;const was=!!$('ddl');app.innerHTML=`<div class="${anim===true?'new':''}">${V[view]()}</div>`;skel(app);if(was&&$('ddl'))$('ddl').style.animation='none';if(top)$('ddl')?.scrollTo(0,top);
  if(!anim&&a)[...app.querySelectorAll('[data-a]')].find(b=>b.dataset.a===a&&b.dataset.v===v)?.focus({preventScroll:true});
  clock();save()};
 // الانتقال بين الصفحات: تخفت الصفحة الحالية، ثم تظهر الجديدة من أولها. زر الرجوع يعيد الزائر إلى مكانه
-const rt=document.documentElement,pos={};let by=false,last=null,turn=0;
+const rt=document.documentElement,bar=$('bar'),pos={};let by=false,last=null,turn=0;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;if(a.hash!==location.hash)by=true;else if(view){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}},true);
 const go=h=>{$('toast').classList.remove('on');by=true;if(route()===h)nav();else location.hash=h};
 const nav=()=>{const h=route(),to=V[h]?h:'',was=view,back=!by&&last!==null,start=last===null;by=false;if(!start)pos[last]=scrollY;last=h;
  if(S.edit&&h!=='edit')endEdit();
  if(HUB.includes(to)&&!S.user){S.pw=S.otp=false;S.sign=true}
  if(!start&&!to&&!was){if(tv.open)hide();if(back)scrollTo({top:pos[h]??0,behavior:'smooth'});return}
- const id=++turn,tab=HUB.includes(to)&&HUB.includes(was)&&S.user&&app.querySelector('.hubc'),y=tab?scrollY:back?pos[h]||0:0,kind=!to||!was?'out':tab?'tab':'turn';
+ const id=++turn,tab=HUB.includes(to)&&HUB.includes(was)&&S.user&&app.querySelector('.hubc'),y=back?pos[h]||0:0,kind=!to||!was?'out':'turn';
+ // أقسام «حسابي»: يتبدل المحتوى وحده في اللحظة نفسها، ويدخل من جهة القسم المختار
+ if(tab){rt.classList.remove('out','turn');const d=HUB.indexOf(to)-HUB.indexOf(was);view=to;tab.innerHTML=TAB[to]();tab.style.setProperty('--d',(d>0?1:-1)*(LN?1:-1));tab.classList.remove('sl');void tab.offsetWidth;tab.classList.add('sl');skel(tab);
+  const n=app.querySelector('.tabs');n.style.setProperty('--i',HUB.indexOf(to));n.querySelectorAll('a').forEach(a=>a.hash==='#'+to?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));save();return}
  const place=()=>{const e=!to&&!back&&h&&h!=='home'&&$(h);if(e)e.scrollIntoView({behavior:'instant'});else scrollTo({top:y,behavior:'instant'})};
  const swap=()=>{if(id!==turn)return;view=to;dd=false;if(tv.open&&!tv.classList.contains('bye'))tv.close();rt.classList.remove('lock');home.hidden=!!to;app.hidden=!to;landingFrame();if(to)$('top').classList.add('on');
-  draw(tab?'tab':true);if(start){if(to)place();return}place();
-  setTimeout(()=>{if(id!==turn)return;place();landingFrame();rt.classList.remove('out','turn','tab')},60)};
+  draw(true);if(start){if(to)place();return}place();
+  setTimeout(()=>{if(id!==turn)return;place();landingFrame();rt.classList.remove('out','turn');bar.className='end'},kind==='out'?40:0)};
  if(start||calm.matches)return swap();
- rt.classList.remove('out','turn','tab');rt.classList.add(kind);setTimeout(swap,kind==='out'?230:150)};
+ rt.classList.remove('out','turn');bar.className='';void bar.offsetWidth;bar.className='on';rt.classList.add(kind);setTimeout(swap,kind==='out'?130:70)};
+// صور صفحات الحجز والحساب تُجهّز بعد فتح الموقع، فتظهر الصفحة كاملة من أول ضغطة
+if(!navigator.connection?.saveData)addEventListener('load',()=>setTimeout(()=>['hero','valley','deluxe','royal'].forEach(n=>{new Image().src=pic(n)}),1500));
 history.scrollRestoration='manual';addEventListener('pagehide',()=>history.scrollRestoration='auto');
 const release=()=>{if(S.pay.up){S.open=S.pay.up;S.pay=null;return}S.cart=[...S.pay.items,...S.cart];S.pay=null};
 const clock=()=>{if(!S.pay)return;const s=Math.ceil((S.pay.exp-Date.now())/1e3);if(s<=0){const up=S.pay.up;release();save();if(view==='pay'){go(up?'booking':'expired');if(up)toast(_('انتهى وقت الدفع، وبقي حجزك كما كان','Time ran out. Your stay is unchanged'))}else{draw();toast(_('انتهى وقت حفظ المواعيد','The hold on your dates has ended'))}return}
